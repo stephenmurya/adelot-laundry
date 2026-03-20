@@ -1,65 +1,126 @@
-import Image from "next/image";
+import { CTABanner } from "@/components/cta-banner";
+import { FeatureIcon } from "@/components/icons";
+import { GalleryLightbox } from "@/components/gallery-lightbox";
+import { SectionHeading } from "@/components/section-heading";
+import { SiteHero } from "@/components/site-hero";
+import {
+  business,
+  heroImages,
+  homeGallery,
+  reasons,
+  services,
+  testimonials,
+} from "@/lib/site-data";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <SiteHero
+        eyebrow="Agege Laundry Experts"
+        title="Fresh, crisp laundry care for busy Agege homes and professionals."
+        description={`${business.tagline}. Visit us at ${business.address} for dependable dry cleaning, careful fabric handling, and polished pressing that helps you look ready every day.`}
+        image={heroImages.home}
+        showStatus
+      />
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Core Services"
+          title="Everyday laundry help with professional finishing."
+          description="From weekday shirts to bedding and occasion wear, ADELOT keeps garment care simple, affordable, and reliable for Agege households."
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {services.slice(0, 3).map((service) => (
+            <article
+              key={service.name}
+              className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-600">
+                <FeatureIcon name={service.icon} className="h-6 w-6" />
+              </div>
+              <h2 className="mt-5 text-xl font-semibold text-slate-950">
+                {service.name}
+              </h2>
+              <p className="mt-2 text-sm font-semibold text-emerald-600">
+                {service.price}
+              </p>
+              <p className="mt-4 text-sm leading-7 text-slate-600">
+                {service.summary}
+              </p>
+            </article>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="bg-slate-50/80 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Why Families Choose Us"
+            title="Clean results, calm communication, and careful handling."
+            description="We stay focused on what local customers care about most: neat finishing, dependable turnaround, and respectful treatment of every garment."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {reasons.map((reason) => (
+              <article
+                key={reason.title}
+                className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+                  <FeatureIcon name={reason.icon} className="h-6 w-6" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-slate-950">
+                  {reason.title}
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  {reason.description}
+                </p>
+              </article>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+        <SectionHeading
+          eyebrow="Customer Gallery"
+          title="Authentic Black African visual direction for a proud Agege laundry brand."
+          description="These image slots are already wired for responsive next/image use and carry clear placeholder direction for Black African Nigerian people, fabrics, and household moments."
+        />
+        <div className="mt-10">
+          <GalleryLightbox images={homeGallery} />
+        </div>
+      </section>
+
+      <section className="bg-slate-50/80 py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Customer Notes"
+            title="Friendly service that keeps people coming back."
+            description="Sample testimonial copy is already in place to help the site feel lived-in, trustworthy, and locally relevant from day one."
+          />
+          <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            {testimonials.map((testimonial) => (
+              <blockquote
+                key={testimonial.name}
+                className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <p className="text-base leading-8 text-slate-700">
+                  “{testimonial.quote}”
+                </p>
+                <footer className="mt-6">
+                  <p className="font-semibold text-slate-950">{testimonial.name}</p>
+                  <p className="text-sm text-slate-500">{testimonial.area}</p>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTABanner
+        title="Call/WhatsApp Now 0802 959 3270"
+        description="Need sharp work shirts, fresh household laundry, or neat pressing for a special outfit? Drop off today and let ADELOT handle the finishing."
+      />
+    </>
   );
 }
